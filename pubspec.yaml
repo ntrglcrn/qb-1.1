@@ -1,26 +1,30 @@
-name: qb_reader
-description: Simple reader with classic & quick (word-by-word) modes
+name: reader_min_clean
+description: A minimal reader app
 publish_to: "none"
 
 environment:
-  sdk: ">=3.4.0 <4.0.0"
+  sdk: ">=3.9.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  provider: ^6.1.2
-  file_picker: ^8.3.7
+
+  # UI/Utils
+  flutter_svg: ^2.0.9
+  shared_preferences: ^2.2.2
+
+  # Чтение и работа с файлами
+  file_picker: ^10.3.2
   path_provider: ^2.1.4
-  shared_preferences: ^2.2.3
+  epubx: ^4.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.2
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
   assets:
-    - assets/data/books.json
-    - assets/books/
-    - assets/covers/
+    - assets/
+    - assets/icons/
