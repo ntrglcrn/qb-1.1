@@ -1,10 +1,8 @@
-
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:qb_reader/models/book.dart';
-import 'package:qb_reader/services/progress_service.dart';
-import 'package:qb_reader/theme/app_theme.dart';
+import '../../models/book.dart';
+import '../../services/progress_service.dart';
 import 'quick_reader_screen.dart';
 
 class ClassicReaderScreen extends StatefulWidget {
@@ -44,12 +42,15 @@ class _ClassicReaderScreenState extends State<ClassicReaderScreen> {
           IconButton(
             icon: const Icon(Icons.flash_on),
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(
-                builder: (_) => QuickReaderScreen(book: widget.book),
-              ));
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => QuickReaderScreen(book: widget.book),
+                ),
+              );
             },
             tooltip: 'Quick mode',
-          )
+          ),
         ],
       ),
       body: FutureBuilder<String>(
@@ -62,7 +63,10 @@ class _ClassicReaderScreenState extends State<ClassicReaderScreen> {
           return NotificationListener<ScrollNotification>(
             onNotification: (n) {
               if (n.metrics.maxScrollExtent > 0) {
-                final p = (n.metrics.pixels / n.metrics.maxScrollExtent).clamp(0.0, 1.0);
+                final p = (n.metrics.pixels / n.metrics.maxScrollExtent).clamp(
+                  0.0,
+                  1.0,
+                );
                 progress.set(widget.book.id, p);
               }
               return false;
@@ -71,8 +75,13 @@ class _ClassicReaderScreenState extends State<ClassicReaderScreen> {
               controller: controller,
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
               children: [
-                Text(widget.book.title,
-                    style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
+                Text(
+                  widget.book.title,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Text(text, style: const TextStyle(height: 1.5, fontSize: 16)),
               ],

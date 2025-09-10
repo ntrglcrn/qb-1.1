@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
-import 'package:qb_reader/models/book.dart';
-import 'package:qb_reader/theme/app_theme.dart';
+import '../models/book.dart';
+import '../theme/app_theme.dart';
 
 class BookCard extends StatelessWidget {
   final Book book;
@@ -16,7 +15,7 @@ class BookCard extends StatelessWidget {
         width: 180,
         margin: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
-          color: AppTheme.card,
+          color: AppTheme.surfaceColor,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -24,7 +23,9 @@ class BookCard extends StatelessWidget {
           children: [
             Expanded(
               child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(16),
+                ),
                 child: Image.asset(book.cover, fit: BoxFit.cover),
               ),
             ),
@@ -33,9 +34,18 @@ class BookCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(book.title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Text(
+                    book.title,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   const SizedBox(height: 6),
-                  Text(book.author, style: const TextStyle(color: AppTheme.subtext, fontSize: 12)),
+                  Text(
+                    book.author,
+                    style: const TextStyle(
+                      color: AppTheme.textSecondary,
+                      fontSize: 12,
+                    ),
+                  ),
                 ],
               ),
             ),

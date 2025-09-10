@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-
-// Подправь импорты под свой проект:
 import 'services/user_book_service.dart';
 import 'services/import_service.dart';
-import 'models/book.dart';
+import 'models/user_book.dart';
+import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Важно: инициализируем стор перед запуском UI
-  await UserBookService.initialize();
   runApp(const App());
 }
 
@@ -20,11 +17,7 @@ class App extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Library',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF143BFF),
-        brightness: Brightness.dark,
-      ),
+      theme: AppTheme.lightTheme,
       home: const LibraryHome(),
     );
   }
@@ -46,16 +39,16 @@ class _LibraryHomeState extends State<LibraryHome> {
   }
 
   void _reload() {
-    _booksFuture = UserBookService.getAllUserBooks();
+    _booksFuture = UserBookService.getUserBooks();
   }
 
   Future<void> _onAddBook() async {
     final added = await ImportService.importBook();
     if (!mounted) return;
     if (added != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Added: ${added.title}')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Added: ${added.book.title}')));
       setState(_reload);
     }
   }
@@ -136,7 +129,7 @@ class _EmptyState extends StatelessWidget {
         ),
       ),
     );
-    }
+  }
 }
 
 class _BookTile extends StatelessWidget {
@@ -148,18 +141,18 @@ class _BookTile extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       leading: const Icon(Icons.book_outlined),
-      title: Text(book.title),
+      title: Text(book.book.title),
       subtitle: Text(
-        (book.author?.isNotEmpty ?? false) ? book.author! : 'Unknown author',
+        book.book.author.isNotEmpty ? book.book.author : 'Unknown author',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
       trailing: const Icon(Icons.chevron_right),
       onTap: () {
         // TODO: открыть экран чтения
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Open: ${book.title}')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Open: ${book.book.title}')));
       },
     );
   }
