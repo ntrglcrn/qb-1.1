@@ -1,0 +1,26 @@
+name: qb_reader
+description: Simple reader with classic & quick (word-by-word) modes
+publish_to: "none"
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  file_picker: ^8.3.7
+  path_provider: ^2.1.4
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/books.json
+    - assets/books/
+    - assets/covers/

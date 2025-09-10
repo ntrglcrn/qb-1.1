@@ -1,0 +1,43 @@
+[
+  {
+    "id": "sherlock-holmes",
+    "title": "Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "description": "Classic detective stories. Sample placeholder text.",
+    "tags": [
+      "Detective fiction",
+      "Crime",
+      "Mystery",
+      "Victorian literature"
+    ],
+    "cover": "assets/covers/sherlock_holmes.png",
+    "source": "asset",
+    "path": "assets/books/sherlock_holmes.txt"
+  },
+  {
+    "id": "adventures",
+    "title": "Adventures of Sherlock",
+    "author": "Arthur Conan Doyle",
+    "description": "More stories in the Sherlock canon.",
+    "tags": [
+      "Detective",
+      "Short story"
+    ],
+    "cover": "assets/covers/adventures.png",
+    "source": "asset",
+    "path": "assets/books/adventures.txt"
+  },
+  {
+    "id": "return",
+    "title": "The Return of Sherlock",
+    "author": "Arthur Conan Doyle",
+    "description": "Return of the great detective.",
+    "tags": [
+      "Detective",
+      "Novel"
+    ],
+    "cover": "assets/covers/return.png",
+    "source": "asset",
+    "path": "assets/books/return.txt"
+  }
+]
