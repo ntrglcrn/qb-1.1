@@ -1,9 +1,8 @@
-
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:qb_reader/models/book.dart';
+import '../models/book.dart';
 
 class LibraryService with ChangeNotifier {
   final List<Book> _all = [];
@@ -22,5 +21,11 @@ class LibraryService with ChangeNotifier {
     }
   }
 
-  Book? byId(String id) => _all.firstWhere((b) => b.id == id, orElse: () => Book.empty());
+  Book? byId(String id) {
+    try {
+      return _all.firstWhere((b) => b.id == id);
+    } catch (e) {
+      return null;
+    }
+  }
 }

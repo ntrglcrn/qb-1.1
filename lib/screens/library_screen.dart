@@ -1,12 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:qb_reader/models/book.dart';
-import 'package:qb_reader/screens/book_detail_screen.dart';
-import 'package:qb_reader/services/library_service.dart';
-import 'package:qb_reader/services/progress_service.dart';
-import 'package:qb_reader/theme/app_theme.dart';
-import 'package:qb_reader/widgets/book_card.dart';
+import '../models/book.dart';
+import '../screens/book_detail_screen.dart';
+import '../services/library_service.dart';
+import '../services/progress_service.dart';
+import '../theme/app_theme.dart';
+import '../widgets/book_card.dart';
 
 class LibraryScreen extends StatelessWidget {
   const LibraryScreen({super.key});
@@ -23,7 +22,10 @@ class LibraryScreen extends StatelessWidget {
         children: [
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text('Library', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
+            child: Text(
+              'Library',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+            ),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -35,7 +37,11 @@ class LibraryScreen extends StatelessWidget {
                 final b = lib.all[i];
                 return BookCard(
                   book: b,
-                  onTap: () => Navigator.pushNamed(context, BookDetailScreen.route, arguments: b),
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    BookDetailScreen.route,
+                    arguments: b,
+                  ),
                 );
               },
             ),
@@ -43,7 +49,10 @@ class LibraryScreen extends StatelessWidget {
           const SizedBox(height: 12),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Text('Continue reading', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            child: Text(
+              'Continue reading',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
           ),
           SizedBox(
             height: 110,
@@ -55,7 +64,7 @@ class LibraryScreen extends StatelessWidget {
                 return _ContinueTile(book: b, progress: p);
               }).toList(),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -74,7 +83,7 @@ class _ContinueTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 6),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AppTheme.card,
+        color: AppTheme.surfaceColor,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -85,15 +94,30 @@ class _ContinueTile extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(book.cover, width: 50, height: 70, fit: BoxFit.cover),
+                  child: Image.asset(
+                    book.cover,
+                    width: 50,
+                    height: 70,
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 const SizedBox(width: 8),
-                Expanded(child: Text(book.title, maxLines: 3, overflow: TextOverflow.ellipsis)),
+                Expanded(
+                  child: Text(
+                    book.title,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
           ),
           const SizedBox(height: 6),
-          LinearProgressIndicator(value: progress, minHeight: 6, borderRadius: BorderRadius.circular(6)),
+          LinearProgressIndicator(
+            value: progress,
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(6),
+          ),
         ],
       ),
     );

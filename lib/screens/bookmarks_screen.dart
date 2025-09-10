@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
-import 'package:qb_reader/theme/app_theme.dart';
-import 'package:qb_reader/services/import_service.dart';
+import '../theme/app_theme.dart';
+import '../services/import_service.dart';
 
 class BookmarksScreen extends StatelessWidget {
   const BookmarksScreen({super.key});
@@ -13,17 +12,24 @@ class BookmarksScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('My books', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
+          const Text(
+            'My books',
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: () async {
               final file = await ImportService.pickAndCopyTxt();
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                  content: Text(file == null
-                      ? 'Import cancelled'
-                      : 'Imported "${file.path.split("/").last}". EPUB coming next.'),
-                ));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      file == null
+                          ? 'Import cancelled'
+                          : 'Imported "${file.path.split("/").last}". EPUB coming next.',
+                    ),
+                  ),
+                );
               }
             },
             icon: const Icon(Icons.add),
@@ -45,7 +51,7 @@ class _Hint extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.card,
+        color: AppTheme.surfaceColor,
         borderRadius: BorderRadius.circular(16),
       ),
       child: const Text(

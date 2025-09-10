@@ -12,6 +12,7 @@ dependencies:
   # UI/Utils
   flutter_svg: ^2.0.9
   shared_preferences: ^2.2.2
+  provider: ^6.1.2
 
   # Чтение и работа с файлами
   file_picker: ^10.3.2
@@ -27,4 +28,3 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
-    - assets/icons/
